@@ -1,0 +1,5 @@
+/build/
+/build-debug/
+/models/
+CMakeCache.txt
+Makefile

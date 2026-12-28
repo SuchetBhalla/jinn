@@ -1,0 +1,47 @@
+/*
+Script for [Sollya](https://www.sollya.org/)
+
+desc.: this program fits minimax-polynomial-approximations of degrees 3 till 7, to the function
+    
+        g(x)= 2^x \forall x \in (0, 1)
+
+    To ensure that the polynomial == 1, at x = 0, i shall approximate
+        
+        f(x)= (2^x-1)/x
+
+        => g(x) = {1 + x * f(x)}
+
+detail: I chose fpminimax over remez, to impose the constraint that the target coefficients be float32_t
+
+refer:
+    1. [Sollya](https://www.sollya.org/) > Documentation > PDF
+    2. [fpminimax](https://www.sollya.org/sollya-8.0/help.php?name=fpminimax)
+*/
+
+/*
+define the interval [of approximation] as [0, 1]; as Sollya does not support open-intervals[?]
+*/
+I= [0; 1];
+
+/*
+define the function [to approximate]; x is the built-in free variable
+*/
+f= (2^x-1)/x;
+
+/*
+fit polynomials [to f] of degree n, & print the max. relative-error
+*/
+for n from 3 to 7 do {
+    /*
+    fit a polynomial p [to f] of degree n, over the interval I
+    
+    optimize/minimize the relative-error over this interval
+    */
+    p= fpminimax(f, n, [|SG...|], I, relative);
+   
+    /*
+    err= the max. value of the [relativr-]error over I
+    */
+    err= dirtyinfnorm((p*x+1)/2^x-1, I);
+    print("degree:", n, ", Max. relative-error:", err);
+};

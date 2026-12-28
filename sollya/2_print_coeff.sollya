@@ -1,0 +1,32 @@
+/*
+Script for [Sollya](https://www.sollya.org/)
+
+desc.: print minimax-polynomial-approximation of degree 5, to the function
+    
+    f(x)= (2^x-1)/x \forall x \in (0, 1)
+*/
+
+/*
+define the interval [of approximation] as [0, 1]
+*/
+I= [0; 1];
+
+/*
+define the function [to approximate]; x is the built-in free variable
+*/
+f= (2^x-1)/x;
+
+
+/*
+fit a polynomial p [to f] of degree 5, over the interval I
+    
+optimize/minimize the relative-error over this interval
+*/
+n= 5;
+p= fpminimax(f, n, [|SG...|], I, relative);
+print("polynomial: ", p);
+
+// print the coefficients
+for i from 0 to n do{
+    print("c" @ i @ "= ", coeff(p, i));
+};
